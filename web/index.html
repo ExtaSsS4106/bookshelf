@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle 48g0kswo</title>
+
+  <style>
+    body{
+  background-color: #E6F3FA;
+}
+main{
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+.bookc{
+  background-color: #6c7377;
+  height: 150px;
+  width: 80%;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+.text{
+  height: 5px;
+  margin: 0; 
+  padding: 0;
+  color: #E6F3FA;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.content{
+  height: 70%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+  </style>
+
+  
+</head>
+<body>
+  <main id="books-shelf">
+
+  </main>
+
+  <script type="text/javascript" src="/eel.js"></script>
+  <script>
+        function createBookElement(book) {
+            const bookDiv = document.createElement('div');
+            bookDiv.className = 'bookc';
+            
+            bookDiv.innerHTML = `
+                <div class="ico">
+                    <img src="https://img.icons8.com/?size=100&id=bwUgs69v7bOd&format=png&color=000000" alt="book icon">
+                </div>
+                <div class="content">
+                    <h3 class="text title">${book.title || 'Без названия'}</h3>
+                    <p class="text author">Автор ✍️: ${book.author || 'Неизвестен'}</p>
+                    <p class="text type">Жанр 📚: ${book.type || 'Не указан'}</p>
+                    <p class="text year">Год 📅: ${book.year || 'Не указан'}</p>
+                </div>
+            `;
+            
+            return bookDiv;
+        }
+
+        
+
+        async function loadBooks() {
+          books = await eel.fetchdata()();
+          console.log("Получены книги:", books);
+          const main = document.getElementById("books-shelf");
+          main.innerHTML = '';
+          books.forEach(book => {
+              const bookElement = createBookElement(book);
+              main.appendChild(bookElement);
+          });
+          alert("Книги успешно загружены!");
+        }
+
+        document.addEventListener('DOMContentLoaded', loadBooks);
+  </script>
+</body>
+</html>
